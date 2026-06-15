@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake Hack Console</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: limegreen;
+      font-family: monospace;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    #console {
+      min-height: 300px;
+      white-space: pre-line;
+    }
+    .line::before {
+      content: "> ";
+    }
+    input {
+      width: 100%;
+      background: black;
+      border: none;
+      color: limegreen;
+      font-family: monospace;
+      font-size: 16px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>[ FAKE HACK SIMULATION ]</h1>
+  <div id="console"></div>
+  <input id="userInput" placeholder="Ketik perintah di sini...">
+
+  <script>
+    const consoleDiv = document.getElementById("console");
+    const userInput = document.getElementById("userInput");
+
+    // Respon palsu untuk perintah tertentu
+    const fakeResponses = {
+      "instagram": "Mengakses server Instagram...\nBypassing login...\nAccess Denied ❌",
+      "tiktok": "Menghubungkan ke TikTok...\nMengambil data...\nAccess Granted ✔ (just kidding)",
+      "whatsapp": "Scanning WhatsApp...\nDecrypting chat...\nSimulation Complete ✔",
+      "help": "Perintah tersedia: instagram, tiktok, whatsapp, clear"
+    };
+
+    userInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        const command = userInput.value.trim().toLowerCase();
+        userInput.value = "";
+
+        const lineDiv = document.createElement("div");
+        lineDiv.className = "line";
+        lineDiv.textContent = command;
+        consoleDiv.appendChild(lineDiv);
+
+        // Tampilkan respon palsu
+        if (fakeResponses[command]) {
+          const responseDiv = document.createElement("div");
+          responseDiv.textContent = fakeResponses[command];
+          consoleDiv.appendChild(responseDiv);
+        } else if (command === "clear") {
+          consoleDiv.innerHTML = "";
+        } else {
+          const responseDiv = document.createElement("div");
+          responseDiv.textContent = "Unknown command. Ketik 'help' untuk daftar.";
+          consoleDiv.appendChild(responseDiv);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
